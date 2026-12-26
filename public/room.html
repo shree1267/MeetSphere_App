@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meeting · MeetSphere</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="room-body">
+  <div class="bg-orbs"><span></span><span></span><span></span></div>
+
+  <header class="room-top glass">
+    <div class="room-info">
+      <div class="logo small">Meet<span>Sphere</span></div>
+      <div>
+        <strong id="room-name">Connecting…</strong>
+        <button id="copy-code" class="code-chip" title="Copy meeting code">------</button>
+      </div>
+    </div>
+    <div class="room-meta">
+      <span class="badge enc">🔐 End-to-end encrypted</span>
+      <span class="badge" id="count">0 in meeting</span>
+    </div>
+  </header>
+
+  <main class="room-main">
+    <div class="stage" id="grid"></div>
+
+    <aside class="side glass" id="side">
+      <div class="side-tabs">
+        <button class="side-tab active" data-tab="chat">💬 Chat</button>
+        <button class="side-tab" data-tab="files">📎 Files</button>
+        <button class="side-close" id="side-close" title="Close">✕</button>
+      </div>
+
+      <section class="pane" id="pane-chat">
+        <div class="messages" id="chat-list"></div>
+        <form class="chat-form" id="chat-form">
+          <input id="chat-input" placeholder="Type an encrypted message…" maxlength="1000" autocomplete="off" />
+          <button class="btn primary small">Send</button>
+        </form>
+      </section>
+
+      <section class="pane hidden" id="pane-files">
+        <div class="file-drop" id="file-drop">
+          <p>Drag a file here or</p>
+          <button class="btn ghost small" id="file-pick">Choose file (max 5 MB)</button>
+        </div>
+        <div class="files" id="file-list"></div>
+      </section>
+      <input type="file" id="file-input" hidden />
+    </aside>
+  </main>
+
+  <nav class="controls glass">
+    <button class="ctrl" id="btn-mic" title="Mute / unmute"><span class="ico">🎙️</span><span>Mic</span></button>
+    <button class="ctrl" id="btn-cam" title="Camera on / off"><span class="ico">📷</span><span>Camera</span></button>
+    <button class="ctrl" id="btn-share" title="Share screen"><span class="ico">🖥️</span><span>Share</span></button>
+    <button class="ctrl" id="btn-board" title="Whiteboard"><span class="ico">🎨</span><span>Board</span></button>
+    <button class="ctrl" id="btn-side" title="Chat and files"><span class="ico">💬</span><span>Chat</span></button>
+    <button class="ctrl danger" id="btn-leave" title="Leave meeting"><span class="ico">📞</span><span>Leave</span></button>
+  </nav>
+
+  <div class="board hidden" id="board-view">
+    <div class="board-bar glass">
+      <strong>Whiteboard</strong>
+      <input type="color" id="pen-color" value="#6366f1" title="Pen colour" />
+      <input type="range" id="pen-size" min="2" max="24" value="6" title="Pen size" />
+      <button class="btn ghost small" id="board-clear">Clear</button>
+      <button class="btn primary small" id="board-close">Close</button>
+    </div>
+    <canvas id="board"></canvas>
+  </div>
+
+  <div class="modal" id="pass-modal">
+    <form class="glass modal-card stack" id="pass-form">
+      <h2>🔐 Enter meeting passphrase</h2>
+      <p class="muted">Ask the host for the passphrase. It unlocks chat and files for you.</p>
+      <input id="pass-input" type="password" placeholder="Passphrase" required />
+      <button class="btn primary full">Join</button>
+      <a href="/" class="muted center-text">Back to dashboard</a>
+    </form>
+  </div>
+
+  <div id="toasts"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/room.js"></script>
+</body>
+</html>
